@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResortCard from '../../components/content/ResortCard.astro';
+import { getCollection } from 'astro:content';
+
+const allResorts = (await getCollection('resorts', ({ data }) => !data.draft))
+  .sort((a, b) => {
+    if (a.data.isMirage) return -1;
+    if (b.data.isMirage) return 1;
+    return b.data.overallRating - a.data.overallRating;
+  });
+
+const regions = {
+  'southern-california': 'Southern California',
+  'central-california': 'Central California',
+  'northern-california': 'Northern California',
+  'lake-tahoe': 'Lake Tahoe',
+};
+
+const grouped = Object.entries(regions).map(([key, label]) => ({
+  region: key,
+  label,
+  resorts: allResorts.filter((r) => r.data.region === key),
+})).filter((g) => g.resorts.length > 0);
+---
+<BaseLayout
+  title="California Ski Resorts Directory"
+  description="Complete directory of every ski resort in California, from Southern California's Mirage Mountain Resort to Lake Tahoe's world-class destinations. Compare stats, terrain, and pricing."
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">California Ski Resorts</h1>
+    <p class="text-lg text-alpine-600 mb-10">
+      The complete directory of ski resorts in California. Compare elevation, terrain, pricing, and more.
+    </p>
+
+    {grouped.map((group) => (
+      <div class="mb-12">
+        <h2 class="text-2xl font-bold text-alpine-900 mb-6 pb-2 border-b border-alpine-200">{group.label}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {group.resorts.map((resort) => (
+            <ResortCard
+              name={resort.data.name}
+              description={resort.data.description}
+              slug={resort.id}
+              region={resort.data.region}
+              summitElevation={resort.data.summitElevation}
+              skiableAcres={resort.data.skiableAcres}
+              runs={resort.data.runs}
+              lifts={resort.data.lifts}
+              overallRating={resort.data.overallRating}
+              isMirage={resort.data.isMirage}
+              website={resort.data.website}
+            />
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

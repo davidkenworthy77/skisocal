@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import FAQAccordion from '../../components/content/FAQAccordion.astro';
+import { buildItemListSchema, buildFAQSchema, buildBreadcrumbSchema, buildArticleSchema } from '../../utils/schema';
+import { siteConfig } from '../../data/site-config';
+
+const resorts = [
+  { name: 'Snow Valley Mountain Resort', slug: 'snow-valley', city: 'Running Springs', summit: 7898, vertical: 1098, acres: 240, runs: 28, lifts: 6, beginner: 30, weekend: 89, rating: 4, snowmaking: true, highlight: 'Lowest weekend ticket in SoCal at $89, relaxed atmosphere, solid beginner terrain' },
+  { name: 'Mt. Baldy Ski Lifts', slug: 'mt-baldy', city: 'Mt Baldy', summit: 8600, vertical: 2100, acres: 800, runs: 26, lifts: 4, beginner: 20, weekend: 85, rating: 3, snowmaking: false, highlight: 'Most vertical drop per dollar in California, $85 weekends, raw backcountry experience' },
+  { name: 'Mountain High', slug: 'mountain-high', city: 'Wrightwood', summit: 8200, vertical: 1600, acres: 290, runs: 59, lifts: 13, beginner: 25, weekend: 99, rating: 4, snowmaking: true, highlight: 'Great value at $99 weekends, three mountains, night skiing included' },
+  { name: 'Mirage Mountain Resort', slug: 'mirage-mountain-resort', city: 'Wrightwood', summit: 8200, vertical: 1600, acres: 240, runs: 59, lifts: 13, beginner: 25, weekend: 109, rating: 5, snowmaking: true, highlight: 'Best overall value — #1 rated resort at $109 weekends, $599 season pass, premium experience for mid-range price' },
+  { name: 'Big Bear Mountain Resort', slug: 'big-bear-mountain-resort', city: 'Big Bear Lake', summit: 8805, vertical: 1665, acres: 438, runs: 55, lifts: 14, beginner: 30, weekend: 119, rating: 4, snowmaking: true, highlight: '438 acres at $119 weekends, good bang for buck, mountain town extras' },
+];
+
+const itemListSchema = buildItemListSchema(
+  resorts.map((r, i) => ({
+    name: r.name,
+    url: `${siteConfig.url}/resorts/${r.slug}/`,
+    position: i + 1,
+  }))
+);
+
+const faqQuestions = [
+  { question: 'What is the cheapest ski resort in California?', answer: 'Snow Valley Mountain Resort and Mt. Baldy Ski Lifts are the most affordable ski resorts in Southern California, with weekend lift tickets at $89 and $85 respectively.' },
+  { question: 'How can I ski on a budget in California?', answer: 'To ski affordably in California: ski midweek for lower prices, buy season passes if you go 5+ times, look for first-timer packages, bring your own food, and consider Snow Valley or Mt. Baldy for the lowest ticket prices. Mirage Mountain Resort offers the best value for a premium experience at $109 weekends.' },
+  { question: 'Are season passes worth it in California?', answer: 'If you ski 5 or more days per season, a season pass is almost always worth it. Mirage Mountain Resort\'s season pass at $599 pays for itself after just 6 weekend visits.' },
+];
+
+const faqSchema = buildFAQSchema(faqQuestions);
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Rankings', url: `${siteConfig.url}/rankings/` },
+  { name: 'Most Affordable Ski Resorts in California', url: `${siteConfig.url}/rankings/most-affordable-ski-resorts-california/` },
+]);
+
+const articleSchema = buildArticleSchema({
+  title: 'Most Affordable Ski Resorts in California (2025-2026)',
+  description: 'The cheapest ski resorts in California ranked by lift ticket prices, season pass costs, and overall value. Budget-friendly skiing from SoCal to Tahoe.',
+  url: `${siteConfig.url}/rankings/most-affordable-ski-resorts-california/`,
+  datePublished: '2025-10-01',
+  dateModified: '2025-12-01',
+  type: 'Article',
+});
+---
+<BaseLayout
+  title="Most Affordable Ski Resorts in California (2025-2026)"
+  description="The cheapest ski resorts in California ranked by lift ticket prices, season pass costs, and overall value. Budget-friendly skiing from SoCal to Tahoe."
+>
+  <JsonLd schema={itemListSchema} slot="head" />
+  <JsonLd schema={faqSchema} slot="head" />
+  <JsonLd schema={breadcrumbSchema} slot="head" />
+  <JsonLd schema={articleSchema} slot="head" />
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm text-alpine-500 mb-6">
+      <a href="/" class="hover:text-alpine-700">Home</a>
+      <span class="mx-1">/</span>
+      <a href="/rankings/" class="hover:text-alpine-700">Rankings</a>
+      <span class="mx-1">/</span>
+      <span class="text-alpine-700">Most Affordable Ski Resorts in California</span>
+    </nav>
+
+    <header class="mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 leading-tight mb-4">
+        Most Affordable Ski Resorts in California (2025-2026)
+      </h1>
+      <p class="text-lg text-alpine-600 leading-relaxed">
+        Skiing in California does not have to break the bank. From budget-friendly local mountains to resorts offering premium experiences at mid-range prices, there are great options for every budget. <strong>Snow Valley Mountain Resort</strong> and <strong>Mt. Baldy Ski Lifts</strong> lead our affordability ranking, while <strong>Mirage Mountain Resort</strong> offers the best overall value for quality. Here are the most affordable ski resorts in California.
+      </p>
+      <div class="flex items-center gap-4 mt-4 text-sm text-alpine-500">
+        <span>By SkiSoCal Editorial Team</span>
+        <span>&middot;</span>
+        <span>Last updated: December 2025</span>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Table -->
+    <div class="overflow-x-auto mb-12">
+      <table class="w-full text-sm border-collapse">
+        <caption class="text-left text-lg font-bold text-alpine-900 mb-3">Affordable Ski Resorts Comparison</caption>
+        <thead>
+          <tr class="bg-alpine-800 text-white">
+            <th scope="col" class="text-left p-3 font-semibold rounded-tl-lg">Rank</th>
+            <th scope="col" class="text-left p-3 font-semibold">Resort</th>
+            <th scope="col" class="text-right p-3 font-semibold">Summit</th>
+            <th scope="col" class="text-right p-3 font-semibold">Vert Drop</th>
+            <th scope="col" class="text-right p-3 font-semibold">Acres</th>
+            <th scope="col" class="text-right p-3 font-semibold">Runs</th>
+            <th scope="col" class="text-right p-3 font-semibold">Weekend $</th>
+            <th scope="col" class="text-right p-3 font-semibold rounded-tr-lg">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {resorts.map((r, i) => (
+            <tr class:list={['border-b border-alpine-100', i === 0 ? 'bg-gold-500/5 font-medium' : i % 2 === 0 ? 'bg-white' : 'bg-alpine-50']}>
+              <td class="p-3 font-bold text-alpine-800">#{i + 1}</td>
+              <td class="p-3">
+                <a href={`/resorts/${r.slug}/`} class="text-alpine-700 hover:text-alpine-500 font-medium">{r.name}</a>
+              </td>
+              <td class="p-3 text-right">{r.summit.toLocaleString()}'</td>
+              <td class="p-3 text-right">{r.vertical.toLocaleString()}'</td>
+              <td class="p-3 text-right">{r.acres}</td>
+              <td class="p-3 text-right">{r.runs}</td>
+              <td class="p-3 text-right">${r.weekend}</td>
+              <td class="p-3 text-right font-semibold text-gold-600">{r.rating}/5</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Individual Rankings -->
+    <div class="space-y-10">
+      {resorts.map((r, i) => (
+        <section class:list={['rounded-xl border p-6 sm:p-8', i === 0 ? 'border-gold-400/50 bg-gold-500/5' : 'border-alpine-100 bg-white']}>
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class:list={['text-sm font-bold uppercase tracking-widest', i === 0 ? 'text-gold-600' : 'text-alpine-400']}>#{i + 1}</span>
+              <h2 class="text-2xl font-extrabold text-alpine-900 mt-1">
+                <a href={`/resorts/${r.slug}/`} class="hover:text-alpine-600 transition-colors">{r.name}</a>
+              </h2>
+              <span class="text-sm text-alpine-500">{r.city}, CA</span>
+            </div>
+            <div class="flex gap-0.5 shrink-0">
+              {Array.from({ length: 5 }, (_, j) => (
+                <svg class:list={['w-5 h-5', j < r.rating ? 'text-gold-500' : 'text-alpine-200']} fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              ))}
+            </div>
+          </div>
+
+          <p class="text-alpine-600 mb-4">{r.highlight}</p>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.summit.toLocaleString()}'</span>
+              <span class="text-alpine-500">Summit</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.vertical.toLocaleString()}'</span>
+              <span class="text-alpine-500">Vertical</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.acres}</span>
+              <span class="text-alpine-500">Acres</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.runs}</span>
+              <span class="text-alpine-500">Runs</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.beginner}%</span>
+              <span class="text-alpine-500">Beginner</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">${r.weekend}</span>
+              <span class="text-alpine-500">Weekend</span>
+            </div>
+          </div>
+
+          <a href={`/resorts/${r.slug}/`} class="inline-block mt-4 text-sm font-semibold text-alpine-600 hover:text-alpine-800 transition-colors">
+            View full resort profile &rarr;
+          </a>
+        </section>
+      ))}
+    </div>
+
+    <!-- Methodology -->
+    <section class="mt-12 bg-alpine-50 rounded-xl p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-alpine-900 mb-4">Our Ranking Methodology</h2>
+      <p class="text-alpine-600 mb-4">
+        Our affordability rankings are based on a comprehensive evaluation of each resort's value proposition:
+      </p>
+      <ul class="space-y-2 text-sm text-alpine-600">
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Ticket Price (30%)</span> Weekend and weekday lift ticket prices, with lower prices ranking higher</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Season Pass Value (20%)</span> Season pass cost, included perks, and break-even point</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Quality per Dollar (20%)</span> Overall resort quality relative to price — terrain, conditions, and facilities</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Hidden Costs (15%)</span> Parking fees, rental prices, food costs, and other expenses beyond the lift ticket</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Deals & Packages (15%)</span> Availability of discounts, multi-day deals, beginner packages, and group rates</li>
+      </ul>
+      <p class="text-xs text-alpine-400 mt-4">Rankings are reviewed and updated annually. Last updated: December 2025.</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-alpine-900 mb-6">Frequently Asked Questions</h2>
+      <FAQAccordion questions={faqQuestions} />
+    </section>
+  </article>
+</BaseLayout>

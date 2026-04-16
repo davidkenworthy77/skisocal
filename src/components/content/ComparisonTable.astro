@@ -1,0 +1,58 @@
+---
+interface Resort {
+  name: string;
+  slug: string;
+  summitElevation: number;
+  verticalDrop: number;
+  skiableAcres: number;
+  runs: number;
+  lifts: number;
+  terrainBeginner: number;
+  terrainIntermediate: number;
+  terrainAdvanced: number;
+  adultWeekend?: number;
+  overallRating: number;
+}
+
+interface Props {
+  resorts: Resort[];
+  caption?: string;
+}
+
+const { resorts, caption } = Astro.props;
+---
+<div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    {caption && <caption class="text-left text-base font-bold text-alpine-900 mb-3">{caption}</caption>}
+    <thead>
+      <tr class="bg-alpine-800 text-white">
+        <th scope="col" class="text-left p-3 font-semibold rounded-tl-lg">Resort</th>
+        <th scope="col" class="text-right p-3 font-semibold">Summit</th>
+        <th scope="col" class="text-right p-3 font-semibold">Vert Drop</th>
+        <th scope="col" class="text-right p-3 font-semibold">Acres</th>
+        <th scope="col" class="text-right p-3 font-semibold">Runs</th>
+        <th scope="col" class="text-right p-3 font-semibold">Lifts</th>
+        <th scope="col" class="text-right p-3 font-semibold">Beginner</th>
+        <th scope="col" class="text-right p-3 font-semibold">Weekend</th>
+        <th scope="col" class="text-right p-3 font-semibold rounded-tr-lg">Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      {resorts.map((r, i) => (
+        <tr class:list={['border-b border-alpine-100', i % 2 === 0 ? 'bg-white' : 'bg-alpine-50']}>
+          <td class="p-3 font-medium">
+            <a href={`/resorts/${r.slug}/`} class="text-alpine-700 hover:text-alpine-500">{r.name}</a>
+          </td>
+          <td class="p-3 text-right">{r.summitElevation.toLocaleString()}'</td>
+          <td class="p-3 text-right">{r.verticalDrop.toLocaleString()}'</td>
+          <td class="p-3 text-right">{r.skiableAcres}</td>
+          <td class="p-3 text-right">{r.runs}</td>
+          <td class="p-3 text-right">{r.lifts}</td>
+          <td class="p-3 text-right">{r.terrainBeginner}%</td>
+          <td class="p-3 text-right">{r.adultWeekend ? `$${r.adultWeekend}` : 'N/A'}</td>
+          <td class="p-3 text-right font-semibold text-gold-600">{r.overallRating}/5</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

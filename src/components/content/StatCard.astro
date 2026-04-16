@@ -1,0 +1,13 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  icon?: string;
+}
+
+const { value, label } = Astro.props;
+---
+<div class="bg-gradient-to-br from-alpine-800 to-alpine-900 rounded-xl p-5 text-center">
+  <span class="block text-2xl sm:text-3xl font-extrabold text-white">{value}</span>
+  <span class="text-xs text-alpine-300 uppercase tracking-wider mt-1 block">{label}</span>
+</div>

@@ -1,0 +1,33 @@
+---
+import { siteConfig } from '../../data/site-config';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, ogImage, canonicalUrl, type = 'website' } = Astro.props;
+const fullTitle = title === 'Home' ? `${siteConfig.name} — ${siteConfig.tagline}` : `${title} | ${siteConfig.name}`;
+const ogImg = ogImage || siteConfig.ogImage;
+const canonical = canonicalUrl || Astro.url.href;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:image" content={new URL(ogImg, siteConfig.url).href} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(ogImg, siteConfig.url).href} />

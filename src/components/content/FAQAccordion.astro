@@ -1,0 +1,22 @@
+---
+interface Props {
+  questions: { question: string; answer: string }[];
+}
+
+const { questions } = Astro.props;
+---
+<div class="space-y-3">
+  {questions.map((item, i) => (
+    <details class="group bg-white border border-alpine-100 rounded-xl overflow-hidden">
+      <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-alpine-50 transition-colors">
+        <h3 class="text-sm font-semibold text-alpine-900 pr-4">{item.question}</h3>
+        <svg class="w-5 h-5 text-alpine-400 shrink-0 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </summary>
+      <div class="px-4 pb-4 text-sm text-alpine-600 leading-relaxed border-t border-alpine-50 pt-3">
+        {item.answer}
+      </div>
+    </details>
+  ))}
+</div>

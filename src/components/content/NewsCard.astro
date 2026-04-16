@@ -1,0 +1,23 @@
+---
+import { formatDate } from '../../utils/dates';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  slug: string;
+  category: string;
+}
+
+const { title, description, pubDate, slug, category } = Astro.props;
+---
+<article class="flex gap-4 p-4 bg-white rounded-xl border border-alpine-100 hover:shadow-sm transition-shadow">
+  <div class="flex-1">
+    <span class="text-xs font-semibold uppercase tracking-wider text-pine-600">{category.replace('-', ' ')}</span>
+    <h3 class="text-base font-bold text-alpine-900 mt-1 mb-1">
+      <a href={`/news/${slug}/`} class="hover:text-alpine-600 transition-colors">{title}</a>
+    </h3>
+    <p class="text-sm text-alpine-600 line-clamp-2">{description}</p>
+    <time datetime={pubDate.toISOString()} class="text-xs text-alpine-400 mt-2 block">{formatDate(pubDate)}</time>
+  </div>
+</article>

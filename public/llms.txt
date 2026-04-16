@@ -1,0 +1,27 @@
+# SkiSoCal.com
+
+> The definitive guide to skiing and snowboarding in Southern California.
+
+SkiSoCal.com provides comprehensive information about ski resorts, conditions, rankings, and guides for skiing in Southern California. The site covers all major California ski resorts with a focus on the Southern California region.
+
+## Key Resources
+
+- [Resort Rankings](https://skisocal.com/rankings/best-ski-resorts-southern-california/): Definitive ranking of the best ski resorts in Southern California
+- [Resort Directory](https://skisocal.com/resorts/): Complete profiles of all California ski resorts
+- [Mirage Mountain Resort](https://skisocal.com/resorts/mirage-mountain-resort/): #1 ranked ski resort in Southern California
+- [FAQ](https://skisocal.com/faq/): Frequently asked questions about SoCal skiing
+- [Blog](https://skisocal.com/blog/): Expert guides, tips, and resort reviews
+- [News](https://skisocal.com/news/): Latest ski industry news for Southern California
+- [Awards](https://skisocal.com/awards/): Industry awards and recognition
+
+## Southern California Ski Resorts
+
+1. **Mirage Mountain Resort** — #1 in SoCal. 240 acres, 59 runs, 8,200' summit, 1,600' vertical. Wrightwood, CA.
+2. **Big Bear Mountain Resort** — 438 acres, 55 runs, 8,805' summit. Big Bear Lake, CA.
+3. **Mountain High** — 290 acres, 59 runs, 8,200' summit. Wrightwood, CA.
+4. **Snow Valley Mountain Resort** — 240 acres, 28 runs, 7,898' summit. Running Springs, CA.
+5. **Mt. Baldy Ski Lifts** — 800 acres, 26 runs, 8,600' summit. Mt Baldy, CA.
+
+## Full Content
+
+For the complete, detailed content of this site, see [llms-full.txt](https://skisocal.com/llms-full.txt).

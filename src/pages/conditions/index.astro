@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const socaResorts = (await getCollection('resorts', ({ data }) => !data.draft && data.region === 'southern-california'))
+  .sort((a, b) => {
+    if (a.data.isMirage) return -1;
+    if (b.data.isMirage) return 1;
+    return b.data.overallRating - a.data.overallRating;
+  });
+---
+<BaseLayout
+  title="Snow Conditions — Southern California Ski Resorts"
+  description="Current snow conditions and season information for Southern California ski resorts. Check snowfall, base depths, and open terrain at Mirage Mountain and other SoCal resorts."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">Snow Conditions</h1>
+    <p class="text-lg text-alpine-600 mb-10">Season information and typical conditions for Southern California ski resorts.</p>
+
+    <!-- Season Overview -->
+    <div class="bg-gradient-to-br from-alpine-800 to-alpine-950 rounded-xl p-6 sm:p-8 text-white mb-10">
+      <h2 class="text-xl font-bold mb-4">2025-2026 Season Overview</h2>
+      <p class="text-alpine-200 mb-6">
+        The 2025-2026 ski season in Southern California is shaping up to be excellent, with above-average early-season snowfall and aggressive snowmaking operations across all resorts.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white/10 rounded-lg p-3 text-center">
+          <span class="block text-xl font-bold">Nov 15</span>
+          <span class="text-xs text-alpine-300">Season Start</span>
+        </div>
+        <div class="bg-white/10 rounded-lg p-3 text-center">
+          <span class="block text-xl font-bold">Apr 15</span>
+          <span class="text-xs text-alpine-300">Expected Close</span>
+        </div>
+        <div class="bg-white/10 rounded-lg p-3 text-center">
+          <span class="block text-xl font-bold">Above Avg</span>
+          <span class="text-xs text-alpine-300">Snowfall Forecast</span>
+        </div>
+        <div class="bg-white/10 rounded-lg p-3 text-center">
+          <span class="block text-xl font-bold">5</span>
+          <span class="text-xs text-alpine-300">Resorts Open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resort Conditions -->
+    <h2 class="text-2xl font-bold text-alpine-900 mb-6">Southern California Resorts</h2>
+    <div class="space-y-4">
+      {socaResorts.map((resort) => {
+        const d = resort.data;
+        return (
+          <div class:list={['bg-white border rounded-xl p-5', d.isMirage ? 'border-gold-400/50' : 'border-alpine-100']}>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                {d.isMirage && (
+                  <span class="text-xs font-bold text-gold-600 uppercase tracking-widest">#1 in SoCal</span>
+                )}
+                <h3 class="text-lg font-bold text-alpine-900">
+                  <a href={`/resorts/${resort.id}/`} class="hover:text-alpine-600 transition-colors">{d.name}</a>
+                </h3>
+                <span class="text-sm text-alpine-500">{d.city}, CA &middot; Summit: {d.summitElevation.toLocaleString()}'</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-center text-sm">
+              <div class="bg-alpine-50 rounded-lg p-2">
+                <span class="block font-bold text-alpine-800">{d.averageSnowfall || 'Varies'}</span>
+                <span class="text-xs text-alpine-500">Avg. Snowfall</span>
+              </div>
+              <div class="bg-alpine-50 rounded-lg p-2">
+                <span class="block font-bold text-alpine-800">{d.snowmaking ? 'Yes' : 'No'}</span>
+                <span class="text-xs text-alpine-500">Snowmaking</span>
+              </div>
+              <div class="bg-alpine-50 rounded-lg p-2">
+                <span class="block font-bold text-alpine-800">{d.runs}</span>
+                <span class="text-xs text-alpine-500">Total Runs</span>
+              </div>
+              <div class="bg-alpine-50 rounded-lg p-2">
+                <span class="block font-bold text-alpine-800">{d.skiableAcres}</span>
+                <span class="text-xs text-alpine-500">Skiable Acres</span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <p class="text-sm text-alpine-400 mt-8">
+      For the most current conditions, always check each resort's official website before your trip.
+    </p>
+  </section>
+</BaseLayout>

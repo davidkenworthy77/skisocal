@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const rankings = [
+  { title: 'Best Ski Resorts in Southern California', href: '/rankings/best-ski-resorts-southern-california/', description: 'Our definitive ranking of the top ski resorts in SoCal for the 2025-2026 season.' },
+  { title: 'Best Ski Resorts in California', href: '/rankings/best-ski-resorts-california/', description: 'All California ski resorts ranked, from Southern California to Lake Tahoe.' },
+  { title: 'Best Beginner Ski Resorts in California', href: '/rankings/best-beginner-ski-resorts-california/', description: 'The top resorts for first-time skiers and beginners learning to ski.' },
+  { title: 'Best Family Ski Resorts in SoCal', href: '/rankings/best-family-ski-resorts-socal/', description: 'Family-friendly resorts with kids programs, easy terrain, and great amenities.' },
+  { title: 'Most Affordable Ski Resorts in California', href: '/rankings/most-affordable-ski-resorts-california/', description: 'Budget-friendly ski resorts with the best value lift tickets and passes.' },
+];
+---
+<BaseLayout
+  title="California Ski Resort Rankings"
+  description="Definitive rankings of the best ski resorts in California and Southern California, rated by terrain, value, family-friendliness, and more."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">Ski Resort Rankings</h1>
+    <p class="text-lg text-alpine-600 mb-10">Our expert rankings of California's ski resorts, updated for the 2025-2026 season.</p>
+
+    <div class="space-y-4">
+      {rankings.map((r) => (
+        <a href={r.href} class="block bg-white border border-alpine-100 rounded-xl p-6 hover:shadow-md transition-shadow group">
+          <h2 class="text-xl font-bold text-alpine-900 group-hover:text-alpine-600 transition-colors">{r.title}</h2>
+          <p class="text-alpine-600 mt-1">{r.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

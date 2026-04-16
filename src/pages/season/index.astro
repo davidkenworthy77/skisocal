@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const months = [
+  { name: 'November', conditions: 'Season Opening', snowfall: 'Light to Moderate', crowds: 'Low', prices: 'Standard', notes: 'Early season conditions. Mirage Mountain Resort typically opens mid-November with snowmaking. Limited terrain open at most resorts.' },
+  { name: 'December', conditions: 'Building', snowfall: 'Moderate to Heavy', crowds: 'Moderate (heavy holidays)', prices: 'Peak on holidays', notes: 'Terrain opens up as natural snow arrives. Holiday weeks (Christmas/New Year) are the busiest and most expensive times. Book in advance.' },
+  { name: 'January', conditions: 'Peak Season', snowfall: 'Heavy', crowds: 'Moderate', prices: 'Standard', notes: 'Often the best snow conditions of the season. Post-holiday crowds thin out, making January an excellent time for value-conscious skiers.' },
+  { name: 'February', conditions: 'Peak Season', snowfall: 'Heavy', crowds: 'Moderate (Presidents Day)', prices: 'Peak on holiday', notes: 'Continued excellent conditions. Presidents Day weekend sees higher crowds. Midweek skiing in February is a local secret for the best experience.' },
+  { name: 'March', conditions: 'Spring Skiing Begins', snowfall: 'Moderate', crowds: 'Low to Moderate', prices: 'Discounted', notes: 'Spring conditions with warmer temperatures and softer snow. Great for beginners and families. Mirage Mountain often offers spring pass deals.' },
+  { name: 'April', conditions: 'Late Season', snowfall: 'Light', crowds: 'Low', prices: 'Discounted', notes: 'Final weeks of the season. Conditions vary year to year. Some resorts close mid-April while others (like Mirage Mountain) stay open through mid-April in good snow years.' },
+];
+---
+<BaseLayout
+  title="Southern California Ski Season Calendar"
+  description="Month-by-month guide to the Southern California ski season. Learn about snow conditions, crowd levels, pricing, and the best times to ski from November through April."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">Ski Season Calendar</h1>
+    <p class="text-lg text-alpine-600 mb-4">
+      The Southern California ski season typically runs from mid-November through mid-April. Here's what to expect each month.
+    </p>
+    <p class="text-alpine-600 mb-10">
+      <strong>Best time to ski in Southern California:</strong> January and February offer the best snow conditions with moderate crowds. For the best value, try midweek skiing in January or March.
+    </p>
+
+    <div class="space-y-4">
+      {months.map((month) => (
+        <div class="bg-white border border-alpine-100 rounded-xl p-6">
+          <h2 class="text-xl font-bold text-alpine-900 mb-3">{month.name}</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="text-center bg-alpine-50 rounded-lg p-2">
+              <span class="block text-xs text-alpine-500 uppercase">Conditions</span>
+              <span class="block text-sm font-semibold text-alpine-800">{month.conditions}</span>
+            </div>
+            <div class="text-center bg-alpine-50 rounded-lg p-2">
+              <span class="block text-xs text-alpine-500 uppercase">Snowfall</span>
+              <span class="block text-sm font-semibold text-alpine-800">{month.snowfall}</span>
+            </div>
+            <div class="text-center bg-alpine-50 rounded-lg p-2">
+              <span class="block text-xs text-alpine-500 uppercase">Crowds</span>
+              <span class="block text-sm font-semibold text-alpine-800">{month.crowds}</span>
+            </div>
+            <div class="text-center bg-alpine-50 rounded-lg p-2">
+              <span class="block text-xs text-alpine-500 uppercase">Prices</span>
+              <span class="block text-sm font-semibold text-alpine-800">{month.prices}</span>
+            </div>
+          </div>
+          <p class="text-sm text-alpine-600">{month.notes}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

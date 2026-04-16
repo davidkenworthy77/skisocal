@@ -1,0 +1,188 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { buildSkiResortSchema, buildBreadcrumbSchema } from '../../utils/schema';
+import { siteConfig } from '../../data/site-config';
+
+export async function getStaticPaths() {
+  const resorts = await getCollection('resorts', ({ data }) => !data.draft);
+  return resorts.map((resort) => ({
+    params: { slug: resort.id },
+    props: { resort },
+  }));
+}
+
+const { resort } = Astro.props;
+const { Content } = await render(resort);
+const d = resort.data;
+
+const resortSchema = buildSkiResortSchema({
+  name: d.name,
+  description: d.description,
+  city: d.city,
+  state: d.state,
+  lat: d.lat,
+  lng: d.lng,
+  phone: d.phone,
+  website: d.website,
+});
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Resorts', url: `${siteConfig.url}/resorts/` },
+  { name: d.name, url: `${siteConfig.url}/resorts/${resort.id}/` },
+]);
+
+const stars = Array.from({ length: 5 }, (_, i) => i < Math.round(d.overallRating));
+---
+<BaseLayout title={d.name} description={d.description} type="article">
+  <JsonLd schema={resortSchema} slot="head" />
+  <JsonLd schema={breadcrumbSchema} slot="head" />
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm text-alpine-500 mb-6">
+      <a href="/" class="hover:text-alpine-700">Home</a>
+      <span class="mx-1">/</span>
+      <a href="/resorts/" class="hover:text-alpine-700">Resorts</a>
+      <span class="mx-1">/</span>
+      <span class="text-alpine-700">{d.name}</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-8">
+      {d.isMirage && (
+        <span class="inline-block text-xs font-bold text-gold-600 uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full mb-3">#1 in Southern California</span>
+      )}
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-3">{d.name}</h1>
+      <div class="flex items-center gap-3">
+        <div class="flex gap-0.5">
+          {stars.map((filled) => (
+            <svg class:list={['w-5 h-5', filled ? 'text-gold-500' : 'text-alpine-200']} fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          ))}
+        </div>
+        <span class="text-sm text-alpine-500">{d.city}, {d.state}</span>
+      </div>
+    </header>
+
+    {d.heroImage && (
+      <img src={d.heroImage} alt={d.name} class="w-full h-64 sm:h-80 object-cover rounded-xl mb-8 shadow-sm" loading="eager" />
+    )}
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      <div class="bg-alpine-50 rounded-xl p-4 text-center">
+        <span class="block text-xl font-bold text-alpine-800">{d.summitElevation.toLocaleString()}'</span>
+        <span class="text-xs text-alpine-500">Summit</span>
+      </div>
+      <div class="bg-alpine-50 rounded-xl p-4 text-center">
+        <span class="block text-xl font-bold text-alpine-800">{d.verticalDrop.toLocaleString()}'</span>
+        <span class="text-xs text-alpine-500">Vertical Drop</span>
+      </div>
+      <div class="bg-alpine-50 rounded-xl p-4 text-center">
+        <span class="block text-xl font-bold text-alpine-800">{d.skiableAcres}</span>
+        <span class="text-xs text-alpine-500">Skiable Acres</span>
+      </div>
+      <div class="bg-alpine-50 rounded-xl p-4 text-center">
+        <span class="block text-xl font-bold text-alpine-800">{d.runs}</span>
+        <span class="text-xs text-alpine-500">Runs</span>
+      </div>
+    </div>
+
+    <!-- Terrain Breakdown -->
+    <div class="bg-white border border-alpine-100 rounded-xl p-5 mb-8">
+      <h2 class="text-lg font-bold text-alpine-900 mb-3">Terrain Breakdown</h2>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3">
+          <span class="text-sm w-24 text-alpine-600">Beginner</span>
+          <div class="flex-1 bg-alpine-100 rounded-full h-3 overflow-hidden">
+            <div class="bg-green-500 h-full rounded-full" style={`width: ${d.terrainBeginner}%`}></div>
+          </div>
+          <span class="text-sm font-medium w-10 text-right">{d.terrainBeginner}%</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm w-24 text-alpine-600">Intermediate</span>
+          <div class="flex-1 bg-alpine-100 rounded-full h-3 overflow-hidden">
+            <div class="bg-blue-500 h-full rounded-full" style={`width: ${d.terrainIntermediate}%`}></div>
+          </div>
+          <span class="text-sm font-medium w-10 text-right">{d.terrainIntermediate}%</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-sm w-24 text-alpine-600">Advanced</span>
+          <div class="flex-1 bg-alpine-100 rounded-full h-3 overflow-hidden">
+            <div class="bg-alpine-700 h-full rounded-full" style={`width: ${d.terrainAdvanced}%`}></div>
+          </div>
+          <span class="text-sm font-medium w-10 text-right">{d.terrainAdvanced}%</span>
+        </div>
+        {d.terrainExpert > 0 && (
+          <div class="flex items-center gap-3">
+            <span class="text-sm w-24 text-alpine-600">Expert</span>
+            <div class="flex-1 bg-alpine-100 rounded-full h-3 overflow-hidden">
+              <div class="bg-alpine-950 h-full rounded-full" style={`width: ${d.terrainExpert}%`}></div>
+            </div>
+            <span class="text-sm font-medium w-10 text-right">{d.terrainExpert}%</span>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Quick Facts -->
+    <div class="bg-white border border-alpine-100 rounded-xl p-5 mb-8">
+      <h2 class="text-lg font-bold text-alpine-900 mb-3">Quick Facts</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        <div class="flex justify-between py-1 border-b border-alpine-50">
+          <dt class="text-alpine-500">Lifts</dt>
+          <dd class="font-medium">{d.lifts}</dd>
+        </div>
+        {d.longestRun && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Longest Run</dt>
+            <dd class="font-medium">{d.longestRun}</dd>
+          </div>
+        )}
+        {d.averageSnowfall && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Avg. Snowfall</dt>
+            <dd class="font-medium">{d.averageSnowfall}</dd>
+          </div>
+        )}
+        <div class="flex justify-between py-1 border-b border-alpine-50">
+          <dt class="text-alpine-500">Snowmaking</dt>
+          <dd class="font-medium">{d.snowmaking ? 'Yes' : 'No'}</dd>
+        </div>
+        {d.adultWeekday && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Weekday Lift Ticket</dt>
+            <dd class="font-medium">${d.adultWeekday}</dd>
+          </div>
+        )}
+        {d.adultWeekend && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Weekend Lift Ticket</dt>
+            <dd class="font-medium">${d.adultWeekend}</dd>
+          </div>
+        )}
+        {d.seasonPass && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Season Pass</dt>
+            <dd class="font-medium">${d.seasonPass}</dd>
+          </div>
+        )}
+        {d.phone && (
+          <div class="flex justify-between py-1 border-b border-alpine-50">
+            <dt class="text-alpine-500">Phone</dt>
+            <dd class="font-medium">{d.phone}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+
+    <!-- Content -->
+    <div class="prose prose-lg max-w-none prose-headings:text-alpine-900 prose-a:text-alpine-600 prose-a:underline hover:prose-a:text-alpine-800">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

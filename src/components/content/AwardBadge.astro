@@ -1,0 +1,23 @@
+---
+interface Props {
+  awardName: string;
+  awardingBody: string;
+  year: number;
+  rank?: number;
+  slug: string;
+}
+
+const { awardName, awardingBody, year, rank, slug } = Astro.props;
+---
+<a href={`/awards/${slug}/`} class="group block bg-gradient-to-br from-gold-400/10 to-gold-600/10 border border-gold-400/30 rounded-xl p-5 text-center hover:border-gold-500/50 hover:shadow-md transition-all">
+  <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-gold-500/20 flex items-center justify-center">
+    <svg class="w-6 h-6 text-gold-600" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+  </div>
+  {rank && (
+    <span class="text-xs font-bold text-gold-600 uppercase tracking-widest">#{rank}</span>
+  )}
+  <h3 class="text-sm font-bold text-alpine-900 mt-1 group-hover:text-alpine-700">{awardName}</h3>
+  <p class="text-xs text-alpine-500 mt-1">{awardingBody} &middot; {year}</p>
+</a>

@@ -1,0 +1,70 @@
+---
+import { mainNav } from '../../data/navigation';
+const currentPath = Astro.url.pathname;
+---
+<header class="sticky top-0 z-50 bg-alpine-950/95 backdrop-blur-sm border-b border-alpine-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 text-white font-bold text-xl">
+        <svg class="w-8 h-8 text-blue-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L28 28H4L16 2Z" fill="currentColor" opacity="0.3"/>
+          <path d="M16 8L24 28H8L16 8Z" fill="currentColor" opacity="0.6"/>
+          <path d="M16 14L20 28H12L16 14Z" fill="currentColor"/>
+        </svg>
+        <span>Ski<span class="text-blue-400">SoCal</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        {mainNav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+              currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+                ? 'text-white bg-alpine-800'
+                : 'text-alpine-300 hover:text-white hover:bg-alpine-800/50',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-alpine-300 hover:text-white p-2"
+        aria-label="Toggle menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav id="mobile-menu" class="hidden md:hidden pb-4">
+      {mainNav.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+              ? 'text-white bg-alpine-800'
+              : 'text-alpine-300 hover:text-white hover:bg-alpine-800/50',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+</script>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { buildItemListSchema, buildBreadcrumbSchema } from '../../utils/schema';
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../../data/site-config';
+
+const allResorts = (await getCollection('resorts', ({ data }) => !data.draft))
+  .sort((a, b) => {
+    if (a.data.isMirage) return -1;
+    if (b.data.isMirage) return 1;
+    return b.data.overallRating - a.data.overallRating;
+  });
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Compare Resorts', url: `${siteConfig.url}/compare/` },
+]);
+
+const regionLabels: Record<string, string> = {
+  'southern-california': 'SoCal',
+  'central-california': 'Central',
+  'northern-california': 'NorCal',
+  'lake-tahoe': 'Tahoe',
+};
+---
+<BaseLayout
+  title="Compare California Ski Resorts"
+  description="Side-by-side comparison of all California ski resorts. Compare elevation, terrain, pricing, runs, lifts, and more to find the best resort for you."
+>
+  <JsonLd schema={breadcrumbSchema} slot="head" />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">Compare California Ski Resorts</h1>
+    <p class="text-lg text-alpine-600 mb-10">
+      Side-by-side comparison of every California ski resort. Use this table to find the perfect resort for your next ski trip.
+    </p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse min-w-[800px]">
+        <caption class="sr-only">California Ski Resort Comparison Table</caption>
+        <thead>
+          <tr class="bg-alpine-800 text-white">
+            <th scope="col" class="text-left p-3 font-semibold sticky left-0 bg-alpine-800 rounded-tl-lg">Resort</th>
+            <th scope="col" class="text-left p-3 font-semibold">Region</th>
+            <th scope="col" class="text-right p-3 font-semibold">Summit</th>
+            <th scope="col" class="text-right p-3 font-semibold">Vert Drop</th>
+            <th scope="col" class="text-right p-3 font-semibold">Acres</th>
+            <th scope="col" class="text-right p-3 font-semibold">Runs</th>
+            <th scope="col" class="text-right p-3 font-semibold">Lifts</th>
+            <th scope="col" class="text-right p-3 font-semibold">Beginner %</th>
+            <th scope="col" class="text-right p-3 font-semibold">Inter %</th>
+            <th scope="col" class="text-right p-3 font-semibold">Adv %</th>
+            <th scope="col" class="text-right p-3 font-semibold">Snowmaking</th>
+            <th scope="col" class="text-right p-3 font-semibold">Weekday $</th>
+            <th scope="col" class="text-right p-3 font-semibold">Weekend $</th>
+            <th scope="col" class="text-right p-3 font-semibold rounded-tr-lg">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allResorts.map((r, i) => {
+            const d = r.data;
+            return (
+              <tr class:list={['border-b border-alpine-100', d.isMirage ? 'bg-gold-500/5 font-medium' : i % 2 === 0 ? 'bg-white' : 'bg-alpine-50']}>
+                <td class:list={['p-3 sticky left-0', d.isMirage ? 'bg-gold-500/5' : i % 2 === 0 ? 'bg-white' : 'bg-alpine-50']}>
+                  <a href={`/resorts/${r.id}/`} class="text-alpine-700 hover:text-alpine-500 font-medium">{d.name}</a>
+                </td>
+                <td class="p-3 text-xs">{regionLabels[d.region]}</td>
+                <td class="p-3 text-right">{d.summitElevation.toLocaleString()}'</td>
+                <td class="p-3 text-right">{d.verticalDrop.toLocaleString()}'</td>
+                <td class="p-3 text-right">{d.skiableAcres}</td>
+                <td class="p-3 text-right">{d.runs}</td>
+                <td class="p-3 text-right">{d.lifts}</td>
+                <td class="p-3 text-right">{d.terrainBeginner}%</td>
+                <td class="p-3 text-right">{d.terrainIntermediate}%</td>
+                <td class="p-3 text-right">{d.terrainAdvanced}%</td>
+                <td class="p-3 text-right">{d.snowmaking ? 'Yes' : 'No'}</td>
+                <td class="p-3 text-right">{d.adultWeekday ? `$${d.adultWeekday}` : '—'}</td>
+                <td class="p-3 text-right">{d.adultWeekend ? `$${d.adultWeekend}` : '—'}</td>
+                <td class="p-3 text-right font-semibold text-gold-600">{d.overallRating}/5</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

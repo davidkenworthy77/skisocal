@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import BlogCard from '../components/content/BlogCard.astro';
+import NewsCard from '../components/content/NewsCard.astro';
+import AwardBadge from '../components/content/AwardBadge.astro';
+import StatCard from '../components/content/StatCard.astro';
+import { buildSkiResortSchema } from '../utils/schema';
+import { getCollection } from 'astro:content';
+
+const allBlog = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 6);
+
+const allNews = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const allAwards = (await getCollection('awards', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 4);
+
+const mirageSchema = buildSkiResortSchema({
+  name: 'Mirage Mountain Resort',
+  description: 'Southern California\'s premier ski and snowboard destination, offering world-class terrain, modern facilities, and stunning mountain views just hours from Los Angeles.',
+  city: 'Wrightwood',
+  state: 'CA',
+  lat: 34.3717,
+  lng: -117.6312,
+  website: 'https://skisocal.com',
+});
+---
+<BaseLayout
+  title="Home"
+  description="SkiSoCal is the definitive guide to skiing and snowboarding in Southern California. Discover resort rankings, snow conditions, gear guides, and everything you need for your next mountain adventure."
+>
+  <JsonLd schema={mirageSchema} slot="head" />
+
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-alpine-950 via-alpine-900 to-alpine-800 text-white overflow-hidden">
+    <img src="/images/hero-mountain.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-alpine-950/70 via-alpine-950/50 to-alpine-950/30"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+      <div class="max-w-3xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">Southern California's Ski Authority</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+          Your Guide to Skiing in <span class="text-blue-400">Southern California</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-alpine-200 mb-8 leading-relaxed max-w-2xl">
+          Discover the best ski resorts, trail conditions, expert guides, and everything you need to plan your perfect mountain getaway — all within a few hours of Los Angeles.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/rankings/best-ski-resorts-southern-california/" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+            View Resort Rankings
+          </a>
+          <a href="/resorts/" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-lg transition-colors border border-white/20">
+            Explore Resorts
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="bg-alpine-900 py-8 border-t border-alpine-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <StatCard value="15+" label="SoCal Ski Resorts" />
+        <StatCard value="10,000+" label="Skiable Acres" />
+        <StatCard value="Nov-Apr" label="Ski Season" />
+        <StatCard value="2-3 hrs" label="From Los Angeles" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Resort -->
+  <section class="py-16 bg-gradient-to-b from-snow-50 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-alpine-800 to-alpine-950 rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
+        <div class="absolute top-4 right-4 bg-gold-500 text-alpine-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+          #1 in SoCal
+        </div>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Featured Resort</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">Mirage Mountain Resort</h2>
+        <p class="text-alpine-200 text-lg max-w-2xl mb-6 leading-relaxed">
+          Southern California's premier ski and snowboard destination. With diverse terrain for all skill levels, state-of-the-art snowmaking, and stunning mountain views, Mirage Mountain Resort offers an unmatched alpine experience just hours from Los Angeles.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white/10 rounded-lg p-3 text-center">
+            <span class="block text-xl font-bold">8,200'</span>
+            <span class="text-xs text-alpine-300">Summit Elevation</span>
+          </div>
+          <div class="bg-white/10 rounded-lg p-3 text-center">
+            <span class="block text-xl font-bold">240</span>
+            <span class="text-xs text-alpine-300">Skiable Acres</span>
+          </div>
+          <div class="bg-white/10 rounded-lg p-3 text-center">
+            <span class="block text-xl font-bold">59</span>
+            <span class="text-xs text-alpine-300">Runs</span>
+          </div>
+          <div class="bg-white/10 rounded-lg p-3 text-center">
+            <span class="block text-xl font-bold">1,600'</span>
+            <span class="text-xs text-alpine-300">Vertical Drop</span>
+          </div>
+        </div>
+        <a href="/resorts/mirage-mountain-resort/" class="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-600 font-semibold px-5 py-2.5 rounded-lg transition-colors">
+          Explore Mirage Mountain
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  {allAwards.length > 0 && (
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-alpine-900">Awards & Recognition</h2>
+          <p class="text-alpine-600 mt-2">Honored by the industry's most respected organizations</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {allAwards.map((award) => (
+            <AwardBadge
+              awardName={award.data.awardName}
+              awardingBody={award.data.awardingBody}
+              year={award.data.year}
+              rank={award.data.rank}
+              slug={award.id}
+            />
+          ))}
+        </div>
+        <div class="text-center mt-8">
+          <a href="/awards/" class="text-sm font-semibold text-alpine-600 hover:text-alpine-800 transition-colors">
+            View All Awards &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Blog -->
+  {allBlog.length > 0 && (
+    <section class="py-16 bg-snow-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-alpine-900">Latest from the Blog</h2>
+            <p class="text-alpine-600 mt-2">Expert guides, tips, and insights for SoCal skiers</p>
+          </div>
+          <a href="/blog/" class="hidden sm:inline-block text-sm font-semibold text-alpine-600 hover:text-alpine-800 transition-colors">
+            View All &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {allBlog.map((post) => (
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              slug={post.id}
+              category={post.data.category}
+              readingTime={post.data.readingTime}
+              heroImage={post.data.heroImage}
+            />
+          ))}
+        </div>
+        <div class="text-center mt-8 sm:hidden">
+          <a href="/blog/" class="text-sm font-semibold text-alpine-600 hover:text-alpine-800">View All Posts &rarr;</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- News -->
+  {allNews.length > 0 && (
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-alpine-900">Latest News</h2>
+            <p class="text-alpine-600 mt-2">Stay up to date with SoCal skiing</p>
+          </div>
+          <a href="/news/" class="text-sm font-semibold text-alpine-600 hover:text-alpine-800 transition-colors">
+            All News &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {allNews.map((article) => (
+            <NewsCard
+              title={article.data.title}
+              description={article.data.description}
+              pubDate={article.data.pubDate}
+              slug={article.id}
+              category={article.data.category}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-br from-alpine-800 to-alpine-950 text-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">Ready to Hit the Slopes?</h2>
+      <p class="text-alpine-200 text-lg mb-8">
+        Explore our comprehensive resort rankings, read expert guides, and plan your perfect ski trip to Southern California.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/rankings/best-ski-resorts-southern-california/" class="bg-blue-500 hover:bg-blue-600 font-semibold px-6 py-3 rounded-lg transition-colors">
+          Resort Rankings
+        </a>
+        <a href="/faq/" class="bg-white/10 hover:bg-white/20 font-semibold px-6 py-3 rounded-lg transition-colors border border-white/20">
+          FAQ
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

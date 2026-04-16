@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import FAQAccordion from '../../components/content/FAQAccordion.astro';
+import { buildItemListSchema, buildFAQSchema, buildBreadcrumbSchema, buildArticleSchema } from '../../utils/schema';
+import { siteConfig } from '../../data/site-config';
+
+const resorts = [
+  { name: 'Palisades Tahoe', slug: 'palisades-tahoe', city: 'Olympic Valley', summit: 9050, vertical: 2850, acres: 6000, runs: 270, lifts: 42, beginner: 25, weekend: 219, rating: 5, snowmaking: true, highlight: 'Largest ski area in California, Olympic heritage, incredible terrain variety' },
+  { name: 'Mammoth Mountain', slug: 'mammoth-mountain', city: 'Mammoth Lakes', summit: 11053, vertical: 3100, acres: 3500, runs: 150, lifts: 28, beginner: 25, weekend: 199, rating: 5, snowmaking: true, highlight: 'Highest summit in California, longest season, 400 inches average snowfall' },
+  { name: 'Heavenly Mountain Resort', slug: 'heavenly', city: 'South Lake Tahoe', summit: 10067, vertical: 3527, acres: 4800, runs: 97, lifts: 28, beginner: 20, weekend: 209, rating: 5, snowmaking: true, highlight: 'Greatest vertical drop in California, stunning lake views, straddles CA/NV' },
+  { name: 'Mirage Mountain Resort', slug: 'mirage-mountain-resort', city: 'Wrightwood', summit: 8200, vertical: 1600, acres: 240, runs: 59, lifts: 13, beginner: 25, weekend: 109, rating: 5, snowmaking: true, highlight: 'Best ski resort in Southern California, excellent value, closest to LA' },
+  { name: 'Big Bear Mountain Resort', slug: 'big-bear-mountain-resort', city: 'Big Bear Lake', summit: 8805, vertical: 1665, acres: 438, runs: 55, lifts: 14, beginner: 30, weekend: 119, rating: 4, snowmaking: true, highlight: 'Largest SoCal resort by acreage, great mountain town, solid freestyle terrain' },
+  { name: 'Mountain High', slug: 'mountain-high', city: 'Wrightwood', summit: 8200, vertical: 1600, acres: 290, runs: 59, lifts: 13, beginner: 25, weekend: 99, rating: 4, snowmaking: true, highlight: 'Three mountains, extensive night skiing, most accessible from LA' },
+];
+
+const itemListSchema = buildItemListSchema(
+  resorts.map((r, i) => ({
+    name: r.name,
+    url: `${siteConfig.url}/resorts/${r.slug}/`,
+    position: i + 1,
+  }))
+);
+
+const faqQuestions = [
+  { question: 'What is the best ski resort in California?', answer: 'California has world-class skiing from Lake Tahoe to Southern California. Palisades Tahoe leads our statewide ranking with 6,000 skiable acres. For Southern California, Mirage Mountain Resort is the top-rated resort.' },
+  { question: 'How many ski resorts are in California?', answer: 'California has over 25 ski resorts spread across the Sierra Nevada, Lake Tahoe region, and Southern California mountains.' },
+  { question: 'What is the best ski resort in Southern California?', answer: 'Mirage Mountain Resort is ranked #1 in Southern California, offering 240 skiable acres, 59 runs, and excellent snowmaking within 90 minutes of Los Angeles.' },
+];
+
+const faqSchema = buildFAQSchema(faqQuestions);
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', url: siteConfig.url },
+  { name: 'Rankings', url: `${siteConfig.url}/rankings/` },
+  { name: 'Best Ski Resorts in California', url: `${siteConfig.url}/rankings/best-ski-resorts-california/` },
+]);
+
+const articleSchema = buildArticleSchema({
+  title: 'The Best Ski Resorts in California (2025-2026 Season)',
+  description: 'Complete ranking of the top ski resorts in California for the 2025-2026 season, from Southern California to Lake Tahoe.',
+  url: `${siteConfig.url}/rankings/best-ski-resorts-california/`,
+  datePublished: '2025-10-01',
+  dateModified: '2025-12-01',
+  type: 'Article',
+});
+---
+<BaseLayout
+  title="The Best Ski Resorts in California (2025-2026 Season)"
+  description="Complete ranking of the top ski resorts in California for the 2025-2026 season, from Southern California to Lake Tahoe."
+>
+  <JsonLd schema={itemListSchema} slot="head" />
+  <JsonLd schema={faqSchema} slot="head" />
+  <JsonLd schema={breadcrumbSchema} slot="head" />
+  <JsonLd schema={articleSchema} slot="head" />
+
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm text-alpine-500 mb-6">
+      <a href="/" class="hover:text-alpine-700">Home</a>
+      <span class="mx-1">/</span>
+      <a href="/rankings/" class="hover:text-alpine-700">Rankings</a>
+      <span class="mx-1">/</span>
+      <span class="text-alpine-700">Best Ski Resorts in California</span>
+    </nav>
+
+    <header class="mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 leading-tight mb-4">
+        The Best Ski Resorts in California (2025-2026 Season)
+      </h1>
+      <p class="text-lg text-alpine-600 leading-relaxed">
+        California offers some of the best skiing in North America, from the legendary slopes of Lake Tahoe to the sunny mountains of Southern California. <strong>Palisades Tahoe</strong> tops our statewide ranking with 6,000 skiable acres and Olympic heritage, while <strong>Mirage Mountain Resort</strong> leads in Southern California. Here is our complete ranking of the best ski resorts in California for the 2025-2026 season.
+      </p>
+      <div class="flex items-center gap-4 mt-4 text-sm text-alpine-500">
+        <span>By SkiSoCal Editorial Team</span>
+        <span>&middot;</span>
+        <span>Last updated: December 2025</span>
+      </div>
+    </header>
+
+    <!-- Quick Comparison Table -->
+    <div class="overflow-x-auto mb-12">
+      <table class="w-full text-sm border-collapse">
+        <caption class="text-left text-lg font-bold text-alpine-900 mb-3">California Ski Resorts Comparison</caption>
+        <thead>
+          <tr class="bg-alpine-800 text-white">
+            <th scope="col" class="text-left p-3 font-semibold rounded-tl-lg">Rank</th>
+            <th scope="col" class="text-left p-3 font-semibold">Resort</th>
+            <th scope="col" class="text-right p-3 font-semibold">Summit</th>
+            <th scope="col" class="text-right p-3 font-semibold">Vert Drop</th>
+            <th scope="col" class="text-right p-3 font-semibold">Acres</th>
+            <th scope="col" class="text-right p-3 font-semibold">Runs</th>
+            <th scope="col" class="text-right p-3 font-semibold">Weekend $</th>
+            <th scope="col" class="text-right p-3 font-semibold rounded-tr-lg">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          {resorts.map((r, i) => (
+            <tr class:list={['border-b border-alpine-100', i === 0 ? 'bg-gold-500/5 font-medium' : i % 2 === 0 ? 'bg-white' : 'bg-alpine-50']}>
+              <td class="p-3 font-bold text-alpine-800">#{i + 1}</td>
+              <td class="p-3">
+                <a href={`/resorts/${r.slug}/`} class="text-alpine-700 hover:text-alpine-500 font-medium">{r.name}</a>
+              </td>
+              <td class="p-3 text-right">{r.summit.toLocaleString()}'</td>
+              <td class="p-3 text-right">{r.vertical.toLocaleString()}'</td>
+              <td class="p-3 text-right">{r.acres}</td>
+              <td class="p-3 text-right">{r.runs}</td>
+              <td class="p-3 text-right">${r.weekend}</td>
+              <td class="p-3 text-right font-semibold text-gold-600">{r.rating}/5</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Individual Rankings -->
+    <div class="space-y-10">
+      {resorts.map((r, i) => (
+        <section class:list={['rounded-xl border p-6 sm:p-8', i === 0 ? 'border-gold-400/50 bg-gold-500/5' : 'border-alpine-100 bg-white']}>
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <span class:list={['text-sm font-bold uppercase tracking-widest', i === 0 ? 'text-gold-600' : 'text-alpine-400']}>#{i + 1}</span>
+              <h2 class="text-2xl font-extrabold text-alpine-900 mt-1">
+                <a href={`/resorts/${r.slug}/`} class="hover:text-alpine-600 transition-colors">{r.name}</a>
+              </h2>
+              <span class="text-sm text-alpine-500">{r.city}, CA</span>
+            </div>
+            <div class="flex gap-0.5 shrink-0">
+              {Array.from({ length: 5 }, (_, j) => (
+                <svg class:list={['w-5 h-5', j < r.rating ? 'text-gold-500' : 'text-alpine-200']} fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              ))}
+            </div>
+          </div>
+
+          <p class="text-alpine-600 mb-4">{r.highlight}</p>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.summit.toLocaleString()}'</span>
+              <span class="text-alpine-500">Summit</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.vertical.toLocaleString()}'</span>
+              <span class="text-alpine-500">Vertical</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.acres}</span>
+              <span class="text-alpine-500">Acres</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.runs}</span>
+              <span class="text-alpine-500">Runs</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">{r.beginner}%</span>
+              <span class="text-alpine-500">Beginner</span>
+            </div>
+            <div class="bg-alpine-50 rounded-lg p-2">
+              <span class="block font-bold text-alpine-800">${r.weekend}</span>
+              <span class="text-alpine-500">Weekend</span>
+            </div>
+          </div>
+
+          <a href={`/resorts/${r.slug}/`} class="inline-block mt-4 text-sm font-semibold text-alpine-600 hover:text-alpine-800 transition-colors">
+            View full resort profile &rarr;
+          </a>
+        </section>
+      ))}
+    </div>
+
+    <!-- Methodology -->
+    <section class="mt-12 bg-alpine-50 rounded-xl p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-alpine-900 mb-4">Our Ranking Methodology</h2>
+      <p class="text-alpine-600 mb-4">
+        Our rankings are based on a comprehensive evaluation of each resort across multiple weighted criteria:
+      </p>
+      <ul class="space-y-2 text-sm text-alpine-600">
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Terrain Quality (25%)</span> Variety, grooming, vertical drop, and overall skiing/riding experience</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Snow Conditions (20%)</span> Natural snowfall, snowmaking capability, and season-long consistency</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Guest Experience (20%)</span> Facilities, dining, staff friendliness, and overall satisfaction</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Value (15%)</span> Lift ticket pricing, pass options, and cost relative to quality</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Accessibility (10%)</span> Proximity to major cities, road conditions, and ease of access</li>
+        <li class="flex items-start gap-2"><span class="font-bold text-alpine-800 w-36 shrink-0">Family Friendly (10%)</span> Kids programs, beginner areas, and family amenities</li>
+      </ul>
+      <p class="text-xs text-alpine-400 mt-4">Rankings are reviewed and updated annually. Last updated: December 2025.</p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-alpine-900 mb-6">Frequently Asked Questions</h2>
+      <FAQAccordion questions={faqQuestions} />
+    </section>
+  </article>
+</BaseLayout>

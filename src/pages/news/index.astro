@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/content/NewsCard.astro';
+import { getCollection } from 'astro:content';
+
+const allNews = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout
+  title="News"
+  description="The latest news about skiing and snowboarding in Southern California. Stay up to date with resort updates, weather conditions, events, and industry news."
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-alpine-900 mb-2">News</h1>
+    <p class="text-lg text-alpine-600 mb-10">Stay up to date with the latest from Southern California's ski scene.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {allNews.map((article) => (
+        <NewsCard
+          title={article.data.title}
+          description={article.data.description}
+          pubDate={article.data.pubDate}
+          slug={article.id}
+          category={article.data.category}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
